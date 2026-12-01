@@ -21,7 +21,7 @@ f_s-f_n=\alpha|\psi|^2+\frac{\beta}{2}|\psi|^4
 $$
 </div>
 
-Here $f_n$ is the zero-field normal-state reference, $\alpha<0$ below $T_c$, $\beta>0$, $M$ is the effective pair mass, $q=-2e$ is the signed pair charge, and $\mathbf B=\nabla\times\mathbf A$. Write $q_0=|q|=2e$ and $\Phi_0=h/q_0$. Choose the normalization in which $|\psi|^2$ is the effective pair density.
+Here $f_n$ is the zero-field normal-state reference, $\alpha<0$ below $T_c$, $\beta>0$, $M$ is the effective pair mass, $q=-2e$ is the signed pair charge, and $\mathbf B=\nabla\times\mathbf A$. Write $q_0=\lvert q\rvert=2e$ and $\Phi_0=h/q_0$. Choose the normalization in which $\lvert\psi\rvert^2$ is the effective pair density.
 
 For a uniform zero-current state, minimization gives
 
@@ -168,7 +168,7 @@ $$
 $$
 </div>
 
-Using $|\alpha|=\hbar^2/(2M\xi^2)$,
+Using $\lvert\alpha\rvert=\hbar^2/(2M\xi^2)$,
 
 <div class="math-display">
 $$
@@ -260,7 +260,7 @@ $$
 $$
 </div>
 
-At this point the pair density is $2|\psi_0|^2/3$. Hence
+At this point the pair density is $2\lvert\psi_0\rvert^2/3$. Hence
 
 <div class="math-display">
 $$
@@ -290,7 +290,7 @@ $$
 
 The mismatch shifts quasiparticle occupations and weakens the self-consistent gap. Because the relevant $Q$ is small compared with crystal momentum scales, the paper expands the shifted band energies and approximates the pairing kernel as $Q$-independent.
 
-**Coherence length from the gap curve.** Section 7 already gives the GL free energy at finite $Q$: its gradient cost changes the quadratic coefficient from $\alpha$ to $\alpha+\hbar^2Q^2/(2M)$. Minimizing over the amplitude yields $|\psi_Q|^2/|\psi_0|^2=1-\xi^2Q^2$. The paper takes a Fermi-surface average $\mathcal D(Q)=\langle\Delta_{n\mathbf k}^{(\mathbf Q)}\rangle_{\rm FS}$ as a proxy for the GL amplitude. If that average tracks $|\psi_Q|$, then
+**Coherence length from the gap curve.** Section 7 already gives the GL free energy at finite $Q$: its gradient cost changes the quadratic coefficient from $\alpha$ to $\alpha+\hbar^2Q^2/(2M)$. Minimizing over the amplitude yields $\lvert\psi_Q\rvert^2/\lvert\psi_0\rvert^2=1-\xi^2Q^2$. The paper takes a Fermi-surface average $\mathcal D(Q)=\langle\Delta_{n\mathbf k}^{(\mathbf Q)}\rangle_{\rm FS}$ as a proxy for the GL amplitude. If that average tracks $\lvert\psi_Q\rvert$, then
 
 <div class="math-display">
 $$
