@@ -11,6 +11,7 @@ Short technical notes on computational physics, applied math, many-body algorith
 
 ## Something (more) quantum
 
+- [Superconducting Length Scales and Critical Fields](/blog/superconducting-length-scales-gl/)
 - [Hamiltonian Projection and Downfolding: One Framework for Many Techniques](/blog/hamiltonian-projection-downfolding/)
 - [Quantum Defects as Sensors, Single-Photon Emitters, and Qubits](/blog/quantum-defects-platforms/)
 - [A Tutorial Introduction to the Transmon Qubit](/blog/transmon-qubit-tutorial/)
