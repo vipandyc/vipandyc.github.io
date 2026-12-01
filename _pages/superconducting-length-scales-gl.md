@@ -123,7 +123,7 @@ $$
 $$
 </div>
 
-For electron density $n_s=2n_p$ and $M=2m^*$, this becomes $\lambda_L=\sqrt{m^*/(\mu_0n_se^2)}$. In a real crystal the superfluid stiffness can be tensorial and need not admit a simple density/mass decomposition.
+For electron density $n_s=2n_p$ and $M=2m^{\ast}$, this becomes $\lambda_L=\sqrt{m^{\ast}/(\mu_0n_se^2)}$. In a real crystal the superfluid stiffness can be tensorial and need not admit a simple density/mass decomposition.
 
 ## 4. GL parameter and type-I/type-II classification
 
