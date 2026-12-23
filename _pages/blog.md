@@ -19,7 +19,7 @@ Short technical notes on computational physics, applied math, many-body algorith
 
 ## Materials
 
-- [Benchmark: MLIPs on Bulk Water (PDF)](/assets/papers/MLIP_water.pdf) · [Related water benchmark from NVIDIA collaborators (PDF)](https://arxiv.org/pdf/2612.31292)
+- [Benchmark: MLIPs on Bulk Water (PDF)](/assets/papers/MLIP_water.pdf) · [Related water benchmark from NVIDIA (PDF)](https://arxiv.org/pdf/2612.31292)
 - [From Fluctuations to Materials Properties: Kubo, FDT, and Correlations](/blog/kubo-fdt-materials-correlations/)
 - [Transport Regimes: When Boltzmann Breaks Down](/blog/transport-regimes-boltzmann-quantum/)
 - [Simulating Optical Properties: From Kubo Formula to GW-BSE](/blog/optical-properties-kubo-dft-gw/)
