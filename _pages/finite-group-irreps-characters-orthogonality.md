@@ -159,9 +159,32 @@ D(g)f_j=\sum_{i=1}^{d_\alpha}f_iD^{(\alpha)}(g)_{ij}.
 $$
 </div>
 
-For $d_\alpha=1$, each operation multiplies the function by the number $\chi_\alpha(g)$. For $d_\alpha>1$, a group operation generally sends each $f_i$ into a linear combination of the other basis functions. For example, the character-table entry $(x,y)$ labels the two-dimensional space spanned by $x$ and $y$: rotations mix these two functions. Different bases for that space give equivalent matrices.
+For $d_\alpha=1$, the rule is $D(g)f=\chi_\alpha(g)f$: the function keeps its form and can acquire a sign or phase. For $d_\alpha>1$, a group operation generally sends each $f_i$ into a linear combination of the other basis functions. For example, the character-table entry $(x,y)$ labels the two-dimensional space spanned by $x$ and $y$: rotations mix these two functions. Different bases for that space give equivalent matrices.
 
-To find such functions, start with a set closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Compute its character and use Section 4 to find which irreps occur. Given a trial function $f$ in that set, the character projector produces $P_\alpha f$, its component in sector $\alpha$. If it is nonzero, it is a starting vector for that sector. For a multi-dimensional irrep, the character projector selects the sector but does not give a specified basis within it.
+**Obtaining basis vectors from $P_\alpha$.** Start with a finite basis $b_1,\ldots,b_N$ closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Represent each $D(g)$ on this basis, compute its character, and use Section 4 to find $m_\alpha$. Form the matrix $P_\alpha$ from Section 5. In a basis orthonormal for a $G$-invariant inner product, $P_\alpha^\dagger=P_\alpha$ and $P_\alpha^2=P_\alpha$. Diagonalize it in the convention
+
+<div class="math-display">
+$$
+P_\alpha=U\Lambda U^\dagger,\qquad
+U=(u_1,\ldots,u_N),\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_N),
+\quad \lambda_a\in\{0,1\}.
+$$
+</div>
+
+Select the columns $u_a$ of $U$ for which $\lambda_a=1$: they satisfy $P_\alpha u_a=u_a$. The diagonal entries of $\Lambda$ decide which columns to keep; every column of a unitary $U$ is nonzero. There are $r=\operatorname{rank}P_\alpha=m_\alpha d_\alpha$ selected columns. Each coefficient vector $u_a$ gives the function $\phi_a=\sum_j(u_a)_j b_j$. If a numerical diagonalization is used, select eigenvalues close to $1$. With the alternative convention $P_\alpha=U^\dagger\Lambda U$, the selected vectors are columns of $U^\dagger$ instead.
+
+For the orthonormal three-function permutation basis $(f_1,f_2,f_3)$ in Section 8, $P_{\rm std}=I-P_{\rm triv}$ has matrix
+
+<div class="math-display">
+$$
+P_{\rm std}=I-P_{\rm triv}=\frac13\begin{pmatrix}
+2&-1&-1\\-1&2&-1\\-1&-1&2
+\end{pmatrix}.
+$$
+</div>
+
+Its eigenvectors $(2,-1,-1)^{\mathsf T}/\sqrt6$ and $(0,1,-1)^{\mathsf T}/\sqrt2$ have eigenvalue $1$, while $(1,1,1)^{\mathsf T}/\sqrt3$ has eigenvalue $0$. Keep the first two: they give the basis functions $(2f_1-f_2-f_3)/\sqrt6$ and $(f_2-f_3)/\sqrt2$ for the standard sector. For $d_\alpha>1$, the eigenvectors need not realize a particular convention for the irrep matrices; the operators below can select it.
 
 If the matrices $D^{(\alpha)}(g)$ are known, **matrix-unit operators** construct individual basis functions:
 
