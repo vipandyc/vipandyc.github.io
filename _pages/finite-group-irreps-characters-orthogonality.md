@@ -1,7 +1,7 @@
 ---
 permalink: /blog/finite-group-irreps-characters-orthogonality/
 title: "Finite Groups: Irreps, Characters, and Orthogonality Cheat Sheet"
-excerpt: "The main identities for complex finite-group representations: dimensions, character tables, row and column orthogonality, multiplicities, symmetry projectors, and tensor products."
+excerpt: "The main identities for complex finite-group representations: dimensions, character tables, orthogonality, multiplicities, basis functions, projectors, and tensor products."
 author_profile: true
 ---
 
@@ -149,9 +149,19 @@ $$
 
 Why does the coefficient work? On an irreducible block $V_\beta$, the sum commutes with every $D^{(\beta)}(h)$, so it is a scalar by Schur's lemma. Its trace is $d_\alpha\langle\chi_\alpha,\chi_\beta\rangle_G=d_\alpha\delta_{\alpha\beta}$, making the scalar $1$ for $\beta=\alpha$ and $0$ otherwise. Thus $\operatorname{rank}P_\alpha=m_\alpha d_\alpha$. It selects an entire *isotypic sector*, not one particular copy when $m_\alpha>1$.
 
-## 6. Building symmetry-adapted basis functions
+## 6. Basis functions and symmetry-adapted combinations
 
-Suppose $G$ acts on functions by $(D(g)f)(x)=f(g^{-1}x)$. Given a trial function $f$, the character projector above produces $P_\alpha f$, its component in symmetry sector $\alpha$. It may be zero; otherwise normalize the result. For a multi-dimensional irrep, characters select the whole sector but do not distinguish its partner functions.
+Suppose $G$ acts on functions by $(D(g)f)(x)=f(g^{-1}x)$. Functions $f_1,\ldots,f_{d_\alpha}$ form a **basis for irrep $\alpha$** when their span is preserved by every group operation and, in a suitable basis,
+
+<div class="math-display">
+$$
+D(g)f_j=\sum_{i=1}^{d_\alpha}f_iD^{(\alpha)}(g)_{ij}.
+$$
+</div>
+
+For $d_\alpha=1$, each operation multiplies the function by the number $\chi_\alpha(g)$. For $d_\alpha>1$, the $f_i$ are **partner functions** that generally mix: a character-table entry such as $(x,y)$ names the two-dimensional space they span, not two separate one-dimensional irreps. Different choices of partner functions can describe equivalent matrices.
+
+To find such functions, start with a set closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Compute its character and use Section 4 to find which irreps occur. Given a trial function $f$ in that set, the character projector produces $P_\alpha f$, its component in sector $\alpha$. If it is nonzero, it is a starting vector for that sector. For a multi-dimensional irrep, characters select the whole sector but do not distinguish its partners.
 
 If the matrices $D^{(\alpha)}(g)$ are known, **matrix-unit operators** isolate those partners:
 
@@ -167,7 +177,7 @@ E_{ij}^{(\alpha)}E_{k\ell}^{(\beta)}
 $$
 </div>
 
-Matrix-element orthogonality makes $E_{ij}^{(\alpha)}f_k=\delta_{jk}f_i$ on each copy of irrep $\alpha$, and $\sum_i E_{ii}^{(\alpha)}=P_\alpha$. The diagonal $E_{ii}$ are projectors; an off-diagonal $E_{ij}$ transfers partner $j$ to partner $i$. Apply these to trial functions, discard zero or dependent results, and normalize the survivors to obtain a symmetry-adapted basis.
+Matrix-element orthogonality makes $E_{ij}^{(\alpha)}f_k=\delta_{jk}f_i$ on each copy of irrep $\alpha$, and $\sum_i E_{ii}^{(\alpha)}=P_\alpha$. The diagonal $E_{ii}$ are projectors; an off-diagonal $E_{ij}$ transfers partner $j$ to partner $i$. Apply these to trial functions, discard zero or dependent results, and orthogonalize independent copies with a $G$-invariant inner product to obtain a symmetry-adapted basis.
 
 For the two-element group $G=\{e,s\}$ acting by reflection, $D(s)f(x)=f(-x)$, the construction is simply
 
@@ -180,7 +190,37 @@ f_\pm(x)&=(P_\pm f)(x)=\tfrac12\bigl[f(x)\pm f(-x)\bigr].
 $$
 </div>
 
-These are the even and odd parts of $f$. With a reflection-invariant inner product they are orthogonal, since $P_+P_-=0$ and $P_\pm^\dagger=P_\pm$. If an operator $H$ respects the symmetry, $[H,D(g)]=0$ for every $g$, then $P_\alpha H P_\beta=0$ for $\alpha\ne\beta$. In a symmetry-adapted basis, $H$ splits into blocks $\bigoplus_\alpha(h_\alpha\otimes I_{d_\alpha})$; $h_\alpha$ can still mix different copies of the same irrep.
+These are the even and odd parts of $f$. With a reflection-invariant inner product they are orthogonal, since $P_+P_-=0$ and $P_\pm^\dagger=P_\pm$.
+
+For a physical character-table example, take the point group $C_{3v}$ with the threefold axis along $z$ and one mirror plane the $xz$ plane. Its six operations form the classes $e,2C_3,3\sigma_v$. It is abstractly the same group as $S_3$ in Section 8, now acting on spatial functions. Coordinate and rotation components transform as follows:
+
+| Irrep | Characters on $(e,2C_3,3\sigma_v)$ | Example basis functions |
+|:--|:--:|:--|
+| $A_1$ | $(1,1,1)$ | $z$, $x^2+y^2$, $z^2$ |
+| $A_2$ | $(1,1,-1)$ | $R_z$ |
+| $E$ | $(2,-1,0)$ | $(x,y)$, $(xz,yz)$, $(x^2-y^2,2xy)$ |
+
+For example, the vector space spanned by $(x,y,z)$ has character $(3,0,1)$: a $C_3$ rotation has trace $-1$ in the $xy$ plane and $+1$ along $z$, while a vertical mirror has eigenvalues $(1,-1,1)$. The class-weighted formula in Section 4 gives
+
+<div class="math-display">
+$$
+m_{A_1}=\frac{3+3}{6}=1,\qquad
+m_{A_2}=\frac{3-3}{6}=0,\qquad
+m_E=\frac{2(3)}{6}=1.
+$$
+</div>
+
+Thus $(x,y,z)$ splits into $z$ of type $A_1$ and the partner pair $(x,y)$ of type $E$. The rotation $R_z$ changes sign under a mirror because it is an axial vector component, giving $A_2$.
+
+The coordinate entries also classify electric-dipole operators, while the quadratic entries classify components of a symmetric polarizability tensor. A matrix element between states in irreps $\alpha$ and $\beta$ can be nonzero only when the operator's irrep $\gamma$ satisfies
+
+<div class="math-display">
+$$
+\mathbf 1\subset V_\beta^*\otimes V_\gamma\otimes V_\alpha.
+$$
+</div>
+
+This follows by averaging the integrand over $G$: only its invariant component survives. If an operator $H$ respects the symmetry, $[H,D(g)]=0$ for every $g$, then $P_\alpha H P_\beta=0$ for $\alpha\ne\beta$. In a symmetry-adapted basis, $H$ splits into blocks $\bigoplus_\alpha(h_\alpha\otimes I_{d_\alpha})$; $h_\alpha$ can still mix different copies of the same irrep.
 
 ## 7. Combining representations
 
@@ -251,4 +291,5 @@ For an abelian group every irrep is one-dimensional. For $G=\mathbb Z_m$, the ch
 
 - [Pavel Etingof, *Introduction to Representation Theory*, Chapter 3, MIT OpenCourseWare](https://ocw.mit.edu/courses/18-712-introduction-to-representation-theory-fall-2010/resources/mit18_712f10_ch3/).
 - [MIT 6.734J, *Applications of Group Theory to the Physics of Solids*, Chapter 4: Basis Functions](https://web.mit.edu/course/6/6.734j/www/group-full02.pdf).
+- [MIT 5.03, *Character Tables*, including $C_{3v}$ basis functions](https://web.mit.edu/5.03/www/readings/character_tables/out.pdf).
 - [Katherine Christianson, *Representation Theory Notes*, Columbia University](https://www.math.columbia.edu/~khovanov/finite2016/RepTheoryFinite2.pdf).
