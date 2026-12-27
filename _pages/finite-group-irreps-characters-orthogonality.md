@@ -159,11 +159,11 @@ D(g)f_j=\sum_{i=1}^{d_\alpha}f_iD^{(\alpha)}(g)_{ij}.
 $$
 </div>
 
-For $d_\alpha=1$, each operation multiplies the function by the number $\chi_\alpha(g)$. For $d_\alpha>1$, the $f_i$ are **partner functions** that generally mix: a character-table entry such as $(x,y)$ names the two-dimensional space they span, not two separate one-dimensional irreps. Different choices of partner functions can describe equivalent matrices.
+For $d_\alpha=1$, each operation multiplies the function by the number $\chi_\alpha(g)$. For $d_\alpha>1$, a group operation generally sends each $f_i$ into a linear combination of the other basis functions. For example, the character-table entry $(x,y)$ labels the two-dimensional space spanned by $x$ and $y$: rotations mix these two functions. Different bases for that space give equivalent matrices.
 
-To find such functions, start with a set closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Compute its character and use Section 4 to find which irreps occur. Given a trial function $f$ in that set, the character projector produces $P_\alpha f$, its component in sector $\alpha$. If it is nonzero, it is a starting vector for that sector. For a multi-dimensional irrep, characters select the whole sector but do not distinguish its partners.
+To find such functions, start with a set closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Compute its character and use Section 4 to find which irreps occur. Given a trial function $f$ in that set, the character projector produces $P_\alpha f$, its component in sector $\alpha$. If it is nonzero, it is a starting vector for that sector. For a multi-dimensional irrep, the character projector selects the sector but does not give a specified basis within it.
 
-If the matrices $D^{(\alpha)}(g)$ are known, **matrix-unit operators** isolate those partners:
+If the matrices $D^{(\alpha)}(g)$ are known, **matrix-unit operators** construct individual basis functions:
 
 <div class="math-display">
 $$
@@ -177,7 +177,7 @@ E_{ij}^{(\alpha)}E_{k\ell}^{(\beta)}
 $$
 </div>
 
-Matrix-element orthogonality makes $E_{ij}^{(\alpha)}f_k=\delta_{jk}f_i$ on each copy of irrep $\alpha$, and $\sum_i E_{ii}^{(\alpha)}=P_\alpha$. The diagonal $E_{ii}$ are projectors; an off-diagonal $E_{ij}$ transfers partner $j$ to partner $i$. Apply these to trial functions, discard zero or dependent results, and orthogonalize independent copies with a $G$-invariant inner product to obtain a symmetry-adapted basis.
+Matrix-element orthogonality makes $E_{ij}^{(\alpha)}f_k=\delta_{jk}f_i$ on each copy of irrep $\alpha$, and $\sum_i E_{ii}^{(\alpha)}=P_\alpha$. The diagonal $E_{ii}$ are projectors; an off-diagonal $E_{ij}$ maps basis function $f_j$ to $f_i$ within each copy. Apply these to trial functions, discard zero or dependent results, and orthogonalize independent copies with a $G$-invariant inner product to obtain a symmetry-adapted basis.
 
 For the two-element group $G=\{e,s\}$ acting by reflection, $D(s)f(x)=f(-x)$, the construction is simply
 
@@ -210,7 +210,7 @@ m_E=\frac{2(3)}{6}=1.
 $$
 </div>
 
-Thus $(x,y,z)$ splits into $z$ of type $A_1$ and the partner pair $(x,y)$ of type $E$. The rotation $R_z$ changes sign under a mirror because it is an axial vector component, giving $A_2$.
+Thus $(x,y,z)$ splits into $z$ of type $A_1$ and the two-dimensional $E$ basis $(x,y)$. The rotation $R_z$ changes sign under a mirror because it is an axial vector component, giving $A_2$.
 
 The coordinate entries also classify electric-dipole operators, while the quadratic entries classify components of a symmetric polarizability tensor. A matrix element between states in irreps $\alpha$ and $\beta$ can be nonzero only when the operator's irrep $\gamma$ satisfies
 
