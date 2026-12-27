@@ -172,7 +172,15 @@ U=(u_1,\ldots,u_N),\qquad
 $$
 </div>
 
-Select the columns $u_a$ of $U$ for which $\lambda_a=1$: they satisfy $P_\alpha u_a=u_a$. The diagonal entries of $\Lambda$ decide which columns to keep; every column of a unitary $U$ is nonzero. There are $r=\operatorname{rank}P_\alpha=m_\alpha d_\alpha$ selected columns. Each coefficient vector $u_a$ gives the function $\phi_a=\sum_j(u_a)_j b_j$. If a numerical diagonalization is used, select eigenvalues close to $1$. With the alternative convention $P_\alpha=U^\dagger\Lambda U$, the selected vectors are columns of $U^\dagger$ instead.
+Select the columns $u_a$ of $U$ for which $\lambda_a=1$: they satisfy $P_\alpha u_a=u_a$. The diagonal entries of $\Lambda$ decide which columns to keep; every column of a unitary $U$ is nonzero. There are $r=\operatorname{rank}P_\alpha=m_\alpha d_\alpha$ selected columns. Each selected column gives a basis function in the original space:
+
+<div class="math-display">
+$$
+\phi_a=\sum_{j=1}^{N}(u_a)_j b_j.
+$$
+</div>
+
+If a numerical diagonalization is used, select eigenvalues close to $1$.
 
 For the orthonormal three-function permutation basis $(f_1,f_2,f_3)$ in Section 8, $P_{\rm std}=I-P_{\rm triv}$ has matrix
 
