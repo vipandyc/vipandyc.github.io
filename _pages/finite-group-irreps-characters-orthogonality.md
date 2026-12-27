@@ -161,7 +161,30 @@ $$
 
 For $d_\alpha=1$, the rule is $D(g)f=\chi_\alpha(g)f$: the function keeps its form and can acquire a sign or phase. For $d_\alpha>1$, a group operation generally sends each $f_i$ into a linear combination of the other basis functions. For example, the character-table entry $(x,y)$ labels the two-dimensional space spanned by $x$ and $y$: rotations mix these two functions. Different bases for that space give equivalent matrices.
 
-**Obtaining basis vectors from $P_\alpha$.** Start with a finite basis $b_1,\ldots,b_N$ closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Represent each $D(g)$ on this basis, compute its character, and use Section 4 to find $m_\alpha$. Form the matrix $P_\alpha$ from Section 5. In a basis orthonormal for a $G$-invariant inner product, $P_\alpha^\dagger=P_\alpha$ and $P_\alpha^2=P_\alpha$. Diagonalize it in the convention
+**Obtaining basis vectors from $P_\alpha$.** Start with a finite basis $b_1,\ldots,b_N$ closed under $G$, such as orbitals on symmetry-related sites or coordinate polynomials. Represent each $D(g)$ on this basis, compute its character, and use Section 4 to find $m_\alpha$. Form the matrix $P_\alpha$ from Section 5. To find a function in the $\alpha$ sector, write its unknown coefficients and the action of the projector on the original basis:
+
+<div class="math-display">
+$$
+\phi(x)=\sum_{j=1}^{N}c_j b_j(x),\qquad
+\hat P_\alpha b_j(x)=\sum_{i=1}^{N}(P_\alpha)_{ij}b_i(x).
+$$
+</div>
+
+The projector leaves exactly the functions in its image unchanged. Substitute these expansions into $\hat P_\alpha\phi=\phi$ and match the coefficients of the linearly independent $b_i$:
+
+<div class="math-display">
+$$
+\begin{aligned}
+\hat P_\alpha\phi(x)
+&=\sum_{i=1}^{N}\left[\sum_{j=1}^{N}(P_\alpha)_{ij}c_j\right]b_i(x),\\
+\hat P_\alpha\phi=\phi
+&\Longleftrightarrow \sum_{j=1}^{N}(P_\alpha)_{ij}c_j=c_i\\
+&\Longleftrightarrow P_\alpha\mathbf c=\mathbf c.
+\end{aligned}
+$$
+</div>
+
+Thus the coefficients we seek are precisely the eigenvectors of $P_\alpha$ with eigenvalue $1$. In a basis orthonormal for a $G$-invariant inner product, $P_\alpha^\dagger=P_\alpha$ and $P_\alpha^2=P_\alpha$. Diagonalize it in the convention
 
 <div class="math-display">
 $$
@@ -172,11 +195,11 @@ U=(u_1,\ldots,u_N),\qquad
 $$
 </div>
 
-Select the columns $u_a$ of $U$ for which $\lambda_a=1$: they satisfy $P_\alpha u_a=u_a$. The diagonal entries of $\Lambda$ decide which columns to keep; every column of a unitary $U$ is nonzero. There are $r=\operatorname{rank}P_\alpha=m_\alpha d_\alpha$ selected columns. Each selected column gives a basis function in the original space:
+Select the columns $u_a$ of $U$ for which $\lambda_a=1$. Every column of a unitary $U$ is nonzero; the eigenvalues decide which to keep. There are $r=\operatorname{rank}P_\alpha=m_\alpha d_\alpha$ selected columns, and substituting each one for $\mathbf c$ gives
 
 <div class="math-display">
 $$
-\phi_a=\sum_{j=1}^{N}(u_a)_j b_j.
+\phi_a(x)=\sum_{j=1}^{N}(u_a)_j b_j(x).
 $$
 </div>
 
